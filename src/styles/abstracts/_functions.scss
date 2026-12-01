@@ -1,0 +1,19 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens' as *;
+
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+@function c($name) {
+  @if not map.has-key($colors, $name) {
+    @error 'Unknown colour: #{$name}';
+  }
+
+  @return var(--color-#{$name});
+}
+
+@function grid($bp, $key) {
+  @return map.get($grid, $bp, $key);
+}

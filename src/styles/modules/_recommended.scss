@@ -1,0 +1,24 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+.recommended {
+  &__title {
+    @include responsive(margin-bottom, map.get($space, 'title'));
+  }
+
+  &__list {
+    row-gap: 40px;
+
+    @include mq(md) {
+      row-gap: 56px;
+    }
+  }
+
+  &__item {
+    grid-column: 1 / -1;
+
+    @include mq(lg) {
+      grid-column: span 4;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+.product-card {
+  &__image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: c('surface');
+    border-radius: $radius-image;
+  }
+
+  &__title {
+    margin-top: 24px;
+    font-size: rem(18);
+    font-weight: $font-weight-bold;
+    line-height: 25px;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin-top: 8px;
+
+    @include text-body;
+
+    @include mq(lg) {
+      max-width: 280px;
+    }
+  }
+
+  &__price {
+    margin-top: 12px;
+    font-size: rem(16);
+    font-weight: $font-weight-bold;
+    line-height: 22px;
+  }
+
+  &--spaced &__price {
+    @include mq(md) {
+      margin-top: 34px;
+    }
+
+    @include mq(lg) {
+      margin-top: 12px;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.contact-form {
+  display: grid;
+  gap: 16px;
+
+  &__submit {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

@@ -17,6 +17,6 @@
 
 ## Посилання
 
-- Макет у Figma: (https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211)
+- [Макет у Figma](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211)
 - [Демо](https://nekronik10.github.io/landing-bang-olufsen/)
 # landing-bang-olufsen

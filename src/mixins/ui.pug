@@ -1,0 +1,78 @@
+mixin button(label, href)
+  if href
+    a.button(href=href)&attributes(attributes)= label
+  else
+    button.button&attributes(attributes)= label
+
+mixin section-title(text)
+  h2.section-title&attributes(attributes)
+    if block
+      block
+    else
+      = text
+
+mixin field(id, label, type, extra = {})
+  .field&attributes(attributes)
+    label.field__label(for=id)= label
+    if type === "textarea"
+      textarea.field__control.field__control--textarea(
+        id=id
+        name=extra.name
+        placeholder=label
+        rows="5"
+        required
+      )
+    else
+      input.field__control(
+        id=id
+        type=type
+        name=extra.name
+        autocomplete=extra.autocomplete
+        placeholder=label
+        required
+      )
+
+mixin product-card(product, tag = "article")
+  #{tag}.product-card(class=product.modifier && `product-card--${product.modifier}`)&attributes(attributes)
+    +picture(
+      [
+        {
+          name: `product-${product.slug}`,
+          set: "product",
+          media: "(min-width: 744px)",
+          sizes: "(min-width: 1260px) 324px, calc(100vw - 144px)",
+        },
+        {
+          name: `product-${product.slug}-mobile`,
+          set: "product-mobile",
+          sizes: "calc(100vw - 40px)",
+        },
+      ],
+      product.alt,
+    ).product-card__image
+    h3.product-card__title= product.name
+    p.product-card__text= product.description
+    p.product-card__price= product.price
+
+mixin category(category)
+  article.category&attributes(attributes)
+    ul.l-grid.category__media
+      each item in category.items
+        li.category__item
+          +picture(
+            [
+              {
+                name: `category-${item.slug}`,
+                set: "category",
+                media: "(min-width: 744px)",
+                sizes: "(min-width: 1260px) 498px, calc(50vw - 84px)",
+              },
+              {
+                name: `category-${item.slug}-mobile`,
+                set: "category-mobile",
+                sizes: "calc(50vw - 30px)",
+              },
+            ],
+            item.alt,
+          ).category__image
+    h3.category__title= category.title

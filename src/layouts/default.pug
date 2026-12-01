@@ -1,0 +1,18 @@
+include ../data/site
+include ../data/products
+include ../data/images
+include ../mixins/picture
+include ../mixins/icon
+include ../mixins/ui
+
+doctype html
+html(lang=site.lang)
+  head
+    include ../includes/head
+    block head
+  body
+    include ../components/header
+    include ../components/menu
+    main
+      block content
+    include ../components/footer

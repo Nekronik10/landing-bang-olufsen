@@ -1,0 +1,6 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+.l-footer {
+  @include responsive(padding-block, map.get($space, 'section'));
+}

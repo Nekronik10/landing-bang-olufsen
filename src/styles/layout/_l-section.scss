@@ -1,0 +1,14 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+.l-section {
+  @include responsive(padding-top, map.get($space, 'section'));
+}
+
+.l-section--loose {
+  padding-top: 96px;
+
+  @include mq(md) {
+    padding-top: map.get($space, 'section', 'md');
+  }
+}

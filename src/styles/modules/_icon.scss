@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+
+  @include mq(md) {
+    width: 32px;
+    height: 32px;
+  }
+
+  &__bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform $transition;
+  }
+}

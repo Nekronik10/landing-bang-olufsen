@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+.section-title {
+  font-weight: $font-weight-bold;
+  color: c('ink');
+
+  @include text-style('h2');
+}
